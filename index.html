@@ -193,9 +193,21 @@
           <h2 class="window-title" id="now-playing-title">now playing</h2>
           <div class="window-body">
             <div class="embed">
-              <iframe src="https://petracoding.github.io/neocities/widgets/lastfm?center=1&amp;marquee=0&amp;font-family=Times%20New%20Roman&amp;font-size=16px&amp;color=C28BA5&amp;username=pixeIbath&amp;swapPositions=0&amp;delimiter=~&amp;underline=0&amp;showAlbumCover=56&amp;albumCoverLeft=1" width="100%" height="110" frameborder="0" title="last.fm now playing" loading="lazy"></iframe>
+              <div class="np" id="np-widget" aria-live="polite" aria-busy="true" data-state="loading">
+                <div class="np-art" id="np-art" aria-hidden="true">
+                  <span class="np-art-fallback">♪</span>
+                  <img id="np-art-img" alt="" hidden>
+                </div>
+                <div class="np-info">
+                  <p class="np-track" id="np-track">…</p>
+                  <p class="np-artist" id="np-artist">…</p>
+                  <p class="np-album" id="np-album" hidden></p>
+                  <a class="np-link" id="np-link" href="https://www.last.fm/user/pixeIbath" target="_blank" rel="noopener" hidden>open on last.fm ↗</a>
+                </div>
+              </div>
             </div>
             <a class="btn btn-small" href="https://www.last.fm/user/pixeIbath" target="_blank" rel="noopener">last.fm profile</a>
+            <!-- ngl bro idk if this shit will work by 1st of december i prolly gotta do some listenbrainz bs support but its whatever the richer get richer -->
           </div>
         </section>
       </aside>

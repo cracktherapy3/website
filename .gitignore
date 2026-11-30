@@ -2,3 +2,7 @@
 Thumbs.db
 desktop.ini
 *.log
+
+# local Cloudflare Pages secrets / state
+.dev.vars
+.wrangler/

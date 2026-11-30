@@ -65,6 +65,10 @@ img {
   max-width: 100%;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 a {
   color: var(--rose);
   text-decoration: underline;
@@ -493,6 +497,120 @@ strong {
 .signal p {
   font-size: 13px;
   line-height: 1.9;
+}
+
+/* now playing — self-hosted last.fm widget */
+
+.np {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  min-height: 84px;
+}
+
+.np-art {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border: 1px solid var(--mid);
+  background: var(--void);
+}
+
+.np-art img,
+.np-art-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.np-art img {
+  object-fit: cover;
+}
+
+.np-art-fallback {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--mid);
+  color: var(--mauve);
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1;
+}
+
+.np-art.has-art .np-art-fallback {
+  display: none;
+}
+
+.np-info {
+  min-width: 0;
+}
+
+.np-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--rose);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.np-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mauve);
+}
+
+.np[data-state="live"] .np-status::before {
+  background: var(--rose);
+  box-shadow: 0 0 0 3px rgba(194, 139, 165, 0.18);
+}
+
+.np[data-state="offline"] .np-status::before {
+  background: var(--mid);
+}
+
+.np[aria-busy="true"] .np-info {
+  opacity: 0.6;
+}
+
+.np-track,
+.np-artist,
+.np-album {
+  margin: 4px 0 0;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.np-track {
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.np-artist {
+  color: var(--mauve);
+  font-size: 13px;
+}
+
+.np-album {
+  color: var(--mauve);
+  font-size: 11px;
+  font-style: italic;
+}
+
+.np-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.04em;
 }
 
 /* ------------------------------------------------------------
