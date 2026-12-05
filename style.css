@@ -499,7 +499,7 @@ strong {
   line-height: 1.9;
 }
 
-/* now playing — self-hosted last.fm widget */
+/* now playing — self-hosted listenbrainz widget */
 
 .np {
   display: grid;

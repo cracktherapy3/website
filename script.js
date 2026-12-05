@@ -1,4 +1,4 @@
-/* station clock + self-hosted last.fm widget */
+/* station clock + self-hosted listenbrainz widget */
 (function () {
   "use strict";
 
@@ -38,13 +38,6 @@
   if (!widget) return;
 
   var POLL_MS = 30000;
-  var NO_ART_MARKERS = [
-    "2a96cbd8b46e442fc41c2b86b5628219",
-    "placeholder",
-    "no-art",
-    "noimage",
-    "missing-image"
-  ];
 
   var statusEl = document.getElementById("np-status");
   var trackEl = document.getElementById("np-track");
@@ -64,22 +57,12 @@
     if (element && element.textContent !== value) element.textContent = value;
   }
 
-  function isNoArt(url) {
-    var lower = url.toLowerCase();
-    for (var i = 0; i < NO_ART_MARKERS.length; i++) {
-      if (lower.indexOf(NO_ART_MARKERS[i]) !== -1) return true;
-    }
-    return false;
-  }
-
-  function httpsUrl(value, lastFmOnly) {
+  function httpsUrl(value, allowedHosts) {
     if (typeof value !== "string" || value.indexOf("https://") !== 0) return null;
     try {
       var parsed = new URL(value);
       if (parsed.protocol !== "https:") return null;
-      if (lastFmOnly && parsed.hostname !== "www.last.fm" && parsed.hostname !== "last.fm") {
-        return null;
-      }
+      if (allowedHosts && allowedHosts.indexOf(parsed.hostname) === -1) return null;
       return parsed.href;
     } catch (error) {
       return null;
@@ -97,7 +80,7 @@
     artImg.hidden = true;
     artImg.removeAttribute("src");
 
-    if (!safe || isNoArt(safe)) return;
+    if (!safe) return;
 
     artImg.onload = function () {
       if (version !== artVersion) return;
@@ -117,7 +100,7 @@
     widget.setAttribute("aria-busy", "false");
     widget.setAttribute("data-state", "offline");
     setText(statusEl, "signal lost");
-    setText(trackEl, "last.fm unavailable");
+    setText(trackEl, "listenbrainz unavailable");
     setText(artistEl, "trying again soon");
     setText(albumEl, "");
     albumEl.hidden = true;
@@ -133,7 +116,7 @@
 
     var live = data.nowPlaying === true;
     var album = typeof data.album === "string" ? data.album.trim() : "";
-    var trackUrl = httpsUrl(data.url, true);
+    var trackUrl = httpsUrl(data.url, ["listenbrainz.org", "www.listenbrainz.org"]);
 
     widget.setAttribute("aria-busy", "false");
     widget.setAttribute("data-state", live ? "live" : "last");
