@@ -138,17 +138,17 @@
     snapshot();
     paintBackground();
     hasInk = false;
-    setStatus("canvas cleared. draw something better this time~", "");
+    setStatus("canvas cleared. draw something better this time", "");
   }
 
   function undo() {
     if (!undoStack.length) {
-      setStatus("nothing to undo, silly~", "");
+      setStatus("nothing to undo buddy", "");
       return;
     }
     var last = undoStack.pop();
     restore(last);
-    setStatus("undid that oopsie~", "");
+    setStatus("undid that", "");
   }
 
   function canvasHasInk() {
@@ -184,11 +184,11 @@
     var drawingData = getDrawingData();
 
     if (!message && !drawingData) {
-      setStatus("type something or draw something, you empty-headed gremlin~ (￢‿￢ )", "error");
+      setStatus("type something or draw something(￢‿￢ )", "error");
       return;
     }
     if (message.length > 500) {
-      setStatus("too long!! 500 chars max, learn restraint~", "error");
+      setStatus("too long!! 500 chars max", "error");
       return;
     }
 
@@ -223,9 +223,9 @@
       setTool("pen");
       colorEl.value = "#C28BA5";
       sizeEl.value = "3";
-      setStatus("sent~ ♡ now go be normal about it (or don't, whatever) ✧", "ok");
+      setStatus("sent ✧", "ok");
     } catch (err) {
-      setStatus("network exploded or something. try again, senpai~", "error");
+      setStatus("network exploded or something", "error");
     }
 
     setBusy(false);

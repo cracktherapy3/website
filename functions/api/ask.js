@@ -105,7 +105,7 @@ export async function onRequest(context) {
   var drawing = asString(data && data.drawing);
 
   if (!message && !drawing) {
-    return json({ ok: false, error: "send a message or a drawing, you goof~" }, 400);
+    return json({ ok: false, error: "send a message or a drawing dumbass" }, 400);
   }
 
   if (!isValidDrawing(drawing)) {
