@@ -90,6 +90,42 @@ function trackPayload(listen, nowPlaying, username) {
   };
 }
 
+function sameTrack(a, b) {
+  if (!a || !b) return false;
+  var at = text(a.track).toLowerCase();
+  var bt = text(b.track).toLowerCase();
+  var aa = text(a.artist).toLowerCase();
+  var ba = text(b.artist).toLowerCase();
+  return at && bt && aa && ba && at === bt && aa === ba;
+}
+
+function enrichFromRecent(live, recentListens, username) {
+  if (!live || live.art) return live;
+
+  for (var i = 0; i < recentListens.length; i++) {
+    var candidate = trackPayload(recentListens[i], false, username);
+    if (!candidate || !candidate.art) continue;
+    if (sameTrack(live, candidate)) {
+      live.art = candidate.art;
+      if (!live.url || live.url.indexOf("/user/") !== -1) live.url = candidate.url;
+      if (!live.album) live.album = candidate.album;
+      return live;
+    }
+  }
+
+  // Fallback: same track title as the most recent listen (handles minor artist formatting diffs).
+  if (recentListens.length) {
+    var first = trackPayload(recentListens[0], false, username);
+    if (first && first.art && text(first.track).toLowerCase() === text(live.track).toLowerCase()) {
+      live.art = first.art;
+      if (!live.url || live.url.indexOf("/user/") !== -1) live.url = first.url;
+      if (!live.album) live.album = first.album;
+    }
+  }
+
+  return live;
+}
+
 async function fetchJson(url) {
   const response = await fetch(url, {
     headers: {
@@ -124,15 +160,20 @@ export async function onRequest(context) {
   const userPath = API_ROOT + encodeURIComponent(username);
 
   try {
-    const now = await fetchJson(userPath + "/playing-now");
+    const [now, recent] = await Promise.all([
+      fetchJson(userPath + "/playing-now"),
+      fetchJson(userPath + "/listens?count=5")
+    ]);
+
+    const recentListens = listensFrom(recent);
     const playing = listensFrom(now)[0];
+
     if (playing) {
       const live = trackPayload(playing, true, username);
-      if (live) return success(live);
+      if (live) return success(enrichFromRecent(live, recentListens, username));
     }
 
-    const recent = await fetchJson(userPath + "/listens?count=1");
-    const last = listensFrom(recent)[0];
+    const last = recentListens[0];
     if (last) {
       const payload = trackPayload(last, false, username);
       if (payload) return success(payload);

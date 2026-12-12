@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ask inbox // iris.gngr.fail</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#000001">
+  <link rel="icon" href="favicon.png" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="screen">
+    <header class="station">
+      <div class="station-strip">
+        <span class="ch">CH-918</span>
+        <span class="network">ask inbox // private</span>
+        <span class="strip-right">
+          <a class="btn btn-small" href="/">back to site</a>
+        </span>
+      </div>
+    </header>
+
+    <main class="window" style="margin-top:20px;" aria-labelledby="inbox-title">
+      <h2 class="window-title" id="inbox-title">anonymous questions inbox</h2>
+      <div class="window-body">
+        <p class="section-note">this is your secret lil pile of messages~ enter the inbox key to load them. (the key stays in your browser only)</p>
+
+        <div class="inbox-auth">
+          <label class="ask-label" for="inbox-key">inbox key</label>
+          <div class="inbox-auth-row">
+            <input class="ask-input inbox-key-input" id="inbox-key" type="password" autocomplete="current-password" placeholder="your ASK_INBOX_KEY">
+            <button class="btn" type="button" id="inbox-load">load</button>
+            <button class="btn btn-small" type="button" id="inbox-logout">forget key</button>
+          </div>
+          <p class="ask-status" id="inbox-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="inbox-toolbar">
+          <span class="inbox-count" id="inbox-count"></span>
+          <button class="btn btn-small" type="button" id="inbox-refresh">refresh</button>
+        </div>
+
+        <div class="inbox-list" id="inbox-list" aria-live="polite"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="inbox.js" defer></script>
+</body>
+</html>

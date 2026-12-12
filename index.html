@@ -41,7 +41,7 @@
       </div>
       <div class="ticker" role="region" aria-label="Station announcements">
         <div class="ticker-track" aria-hidden="true">
-          <span> ★ 154 IQ Marxist ★ 4x Guinness World Record holder ★ Genius Intellectual ★ Just perfect all around to be honest ★ thanks for watching </span>
+          <span> ★ 154 IQ Marxist ★ 4x Guinness World Record holder ★ Genius Intellectual ★ Just perfect all around to be honest ★ </span>
           <span> ★ 154 IQ Marxist ★ 4x Guinness World Record holder ★ Genius Intellectual ★ Just perfect all around to be honest ★ thanks for watching </span>
         </div>
       </div>
@@ -50,6 +50,7 @@
         <a href="#about">about me</a>
         <a href="#guestbook">guestbook</a>
         <a href="#chatbox">chatbox</a>
+        <a href="#ask">ask me anything</a>
         <a href="#now-playing">now playing</a>
         <a href="https://github.com/cracktherapy3/website">source code</a>
       </nav>
@@ -72,7 +73,7 @@
 ⠀⠀⢳⠀⠀⠀⢸⡆     ⢸⠀⠀⠀⣼⠙⠋⠁</pre
       >
                 <p>my name;s  iris hello</p>
-                <p>i wrote the <a href="https://en.wikipedia.org/wiki/Nettspend" target="_blank" rel="noopener">nettspend wikipedia article</a>, made <a href="https://x.com/authenyo" target="_blank" rel="noopener">trans kankan</a>, made bfdi fans mad, have an e621 tag, and i spread happiness and love into the world.</p>
+                <p>i wrote the <a href="https://en.wikipedia.org/wiki/Nettspend" target="_blank" rel="noopener">nettspend wikipedia article</a>, made <a href="https://x.com/authenyo/status/1802766592301781185" target="_blank" rel="noopener">trans kankan</a>, made bfdi fans mad, have an e621 tag, and i spread happiness and love into the world.</p>
                 <p>i want to make a trillion dollars one day.</p>
                 <p>This used to be 918919191.xyz, but the FUCKIGN XYZ TLD took my shit down cause they thought i was scamming  . Ireally do be scammin tho Crackin cards i luv fraud idk better Ay Ayyy man ib e w them Robbers, Them Shooters, Them scammers i be w finessers</p>
               </div>
@@ -170,20 +171,44 @@
           </div>
         </section>
 
-        <section class="sponsor" aria-label="Sponsor break">
-          <h2 class="sponsor-label"><b>very important ad</b></h2>
-          <div class="embed">
-            <iframe src="https://john.citrons.xyz/embed?ref=authenyo.xyz" style="margin-left:auto;display:block;margin-right:auto;max-width:732px;width:100%;height:94px;border:none;" title="a message from john"></iframe>
-          </div>
-        </section>
-
-        <section class="window" id="chatbox" aria-labelledby="chatbox-title">
-          <h2 class="window-title" id="chatbox-title">chatbox</h2>
+        <section class="window" id="ask" aria-labelledby="ask-title">
+          <h2 class="window-title" id="ask-title">gimmick fc</h2>
           <div class="window-body">
-            <p class="section-note">talk shit I hate you nigga les die</p>
-            <div class="embed">
-              <iframe src="https://www3.cbox.ws/box/?boxid=3545509&boxtag=4C42gA" width="100%" height="450" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto" loading="lazy" title="iris's chatbox"></iframe>
-            </div>
+            <p class="section-note">i'm nota faggot to have a straw page so i have my own little thing here do not be WEIRD PLEASE or do i dont really care   i'll post it on twitter dot com @authenyo</p>
+
+            <form class="ask-form" id="ask-form" novalidate>
+              <label class="ask-label" for="ask-name">name if u want to</label>
+              <input class="ask-input" id="ask-name" name="name" type="text" maxlength="40" placeholder="anonymous" autocomplete="off">
+
+              <label class="ask-label" for="ask-message">your question / message</label>
+              <textarea class="ask-input ask-textarea" id="ask-message" name="message" maxlength="500" rows="4" placeholder="type something or something"></textarea>
+
+              <div class="ask-draw-head">
+                <span class="ask-label ask-label-inline">draw something</span>
+              </div>
+
+              <div class="ask-tools" aria-label="Drawing tools">
+                <label class="ask-tool">color
+                  <input class="ask-color" id="ask-color" type="color" value="#C28BA5">
+                </label>
+                <label class="ask-tool">size
+                  <input class="ask-size" id="ask-size" type="range" min="1" max="18" value="3">
+                </label>
+                <button class="btn btn-small ask-tool-btn" type="button" id="ask-pen" aria-pressed="true">pen</button>
+                <button class="btn btn-small ask-tool-btn" type="button" id="ask-eraser" aria-pressed="false">eraser</button>
+                <button class="btn btn-small ask-tool-btn" type="button" id="ask-undo">undo</button>
+                <button class="btn btn-small ask-tool-btn" type="button" id="ask-clear">clear</button>
+              </div>
+
+              <div class="ask-canvas-wrap">
+                <canvas class="ask-canvas" id="ask-canvas" width="900" height="420" aria-label="Drawing canvas" role="img"></canvas>
+              </div>
+
+              <div class="ask-actions">
+                <button class="btn" type="submit" id="ask-submit">send</button>
+                <p class="ask-status" id="ask-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
           </div>
         </section>
       </main>
@@ -209,6 +234,23 @@
             <a class="btn btn-small" href="https://listenbrainz.org/user/authenyolor/" target="_blank" rel="noopener">listenbrainz profile</a>
           </div>
         </section>
+
+        <section class="window" id="chatbox" aria-labelledby="chatbox-title">
+          <h2 class="window-title" id="chatbox-title">chatbox</h2>
+          <div class="window-body">
+            <p class="section-note">talk shit I hate you nigga les die</p>
+            <div class="embed">
+              <iframe src="https://www3.cbox.ws/box/?boxid=3545509&boxtag=4C42gA" width="100%" height="450" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto" loading="lazy" title="iris's chatbox"></iframe>
+            </div>
+          </div>
+        </section>
+
+        <section class="sponsor" aria-label="Sponsor break">
+          <h2 class="sponsor-label"><b>very important ad</b></h2>
+          <div class="embed">
+            <iframe src="https://john.citrons.xyz/embed?ref=authenyo.xyz" style="margin-left:auto;display:block;margin-right:auto;max-width:732px;width:100%;height:35px;border:none;" title="a message from john"></iframe>
+          </div>
+        </section>
       </aside>
     </div>
   </div>
@@ -218,6 +260,7 @@
   </div>
 
   <script src="script.js" defer></script>
+  <script src="ask.js" defer></script>
   <script src="screensaver.js" defer></script>
 </body>
 </html>
