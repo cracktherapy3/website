@@ -1,4 +1,5 @@
 # iris.gngr.fail
+<img src="iris.gngr.fail.png">
 
 this is my personal site with a lot of stuff hosted on iris.gngr.fail and it uses cloudflare pages. i know i know it sucks but it works and im broke i dont have a server anymore can you leave me alone man
 
