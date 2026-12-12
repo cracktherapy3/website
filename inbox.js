@@ -91,7 +91,7 @@
       return '' +
         '<article class="inbox-card" data-id="' + id + '">' +
           '<div class="inbox-card-top">' +
-            '<span class="inbox-card-brand"></span>' +
+            '<span class="inbox-card-brand">ask something or something</span>' +
             '<span class="inbox-card-date">' + date + '</span>' +
           '</div>' +
           '<div class="inbox-card-body">' +

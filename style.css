@@ -1085,10 +1085,9 @@ strong {
 .inbox-card-brand {
   color: var(--rose);
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .inbox-card-date {
