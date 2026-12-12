@@ -174,7 +174,7 @@
 
   function setBusy(busy) {
     submitBtn.disabled = busy;
-    submitBtn.textContent = busy ? "sending..." : "send it~";
+    submitBtn.textContent = busy ? "sending..." : "send";
   }
 
   async function submit(e) {
