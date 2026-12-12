@@ -6,3 +6,5 @@ desktop.ini
 # local Cloudflare Pages secrets / state
 .dev.vars
 .wrangler/
+
+wrangler.toml
