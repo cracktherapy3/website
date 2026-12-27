@@ -1,5 +1,5 @@
 /* ============================================================
-   918919191.xyz — dvd hell screensaver
+   iris.gngr.fail — dvd hell screensaver
    several youtube players bouncing and playing at once,
    with wildly inconsistent bounce speeds
    ============================================================ */
@@ -48,6 +48,10 @@
 
   var screen = document.getElementById("dvd-screen");
   if (!screen) {
+    return;
+  }
+
+  if (screen.getClientRects().length === 0) {
     return;
   }
 

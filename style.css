@@ -1,18 +1,56 @@
 /* ============================================================
-   918919191.xyz — iris's channel
-   palette: #000001 / #2D1F41 / #5F3E6B / #94608B / #C28BA5
+   iris.gngr.fail
    ============================================================ */
 
-:root {
-  --void: #000001;
-  --deep: #000001;
-  --mid: #5F3E6B;
-  --mauve: #94608B;
-  --rose: #C28BA5;
+/* local MS PGothic file, used only when the system doesn't have the font */
+@font-face {
+  font-family: "MS PGothic File";
+  src: url("MS PGothic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
-  --font-ui: "Times New Roman";
-  --font-display: "Times New Roman";
-  --font-body: "Times New Roman";
+:root {
+  color-scheme: dark;
+  --void:  #030003; 
+  --deep:  #030003; 
+  --mid:   #5F3E6B; 
+  --mauve: #C8A2E8; 
+  --rose:  #F2A7C6; 
+
+  --font-ui: "times new roman", serif;
+  --font-display: "times new roman", serif;
+  --font-body: "MS PGothic", "MS PGothic File", sans-serif;
+}
+
+/* light mode — prefers-color-scheme thingy */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --void:  #FCF9FE; 
+    --deep:  #F1E8F8;
+    --mid:   #5F3E6B; 
+    --mauve: #7D4FA8; 
+    --rose:  #B03E6E; 
+  }
+
+  .ask-status[data-state="error"] {
+    color: #A3173F;
+  }
+
+  .inbox-card {
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--deep) 100%);
+    box-shadow: 0 0 0 1px rgba(95, 62, 107, 0.16);
+  }
+
+  .inbox-card-top {
+    background: rgba(95, 62, 107, 0.08);
+  }
+
+  .inbox-card-message {
+    color: var(--mid);
+  }
 }
 
 *,
@@ -22,6 +60,7 @@
 }
 
 html {
+  zoom: 0.75;
   scroll-behavior: smooth;
   scrollbar-color: var(--mauve) var(--void);
   scrollbar-width: thin;
@@ -124,7 +163,7 @@ strong {
   padding: 7px 10px;
   border: 1px solid var(--mid);
   background: var(--deep);
-  font-family: var(--font-ui);
+  font-family: var(--font-body);
   font-size: 13px;
   letter-spacing: 0.08em;
 }
@@ -167,7 +206,7 @@ strong {
 }
 
 .clock {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 20px;
   letter-spacing: 0.05em;
 }
@@ -249,8 +288,8 @@ strong {
 
 .ticker-track span {
   padding: 7px 0;
-  font-family: var(--font-ui);
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 16px;
   letter-spacing: 0.06em;
   white-space: nowrap;
 }
@@ -276,7 +315,7 @@ strong {
   border: 1px solid var(--mid);
   color: var(--rose);
   background: var(--deep);
-  font-family: var(--font-ui);
+  font-family: var(--font-body);
   font-size: 13px;
   letter-spacing: 0.04em;
   line-height: 1;
@@ -330,9 +369,9 @@ strong {
   margin: 0;
   padding: 8px 12px;
   border-bottom: 1px solid var(--mid);
-  font-family: var(--font-ui);
+  font-family: var(--font-ui) !important;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 300;
   letter-spacing: 0.06em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -364,9 +403,16 @@ strong {
 
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content; /* Changed 160px to max-content */
+  grid-template-columns: minmax(0, 1fr) max-content; 
   gap: 22px;
   align-items: start;
+}
+
+.about-button {
+  display: block;
+  width: 88px;
+  height: 31px;
+  margin: 17px -11px 0 auto; 
 }
 
 .facts {
@@ -510,7 +556,7 @@ strong {
   line-height: 1.9;
 }
 
-/* now playing — self-hosted listenbrainz widget */
+/* now playing — listenbrainz widget */
 
 .np {
   display: grid;
@@ -634,6 +680,7 @@ strong {
   z-index: 1000;
   background: transparent;
   pointer-events: none;
+  display: none;
 }
 
 .dvd-screen {
@@ -711,6 +758,53 @@ strong {
 }
 
 /* ------------------------------------------------------------
+   viewport decorations
+   ------------------------------------------------------------ */
+
+.view-badge {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 900;
+  width: 189px;
+  height: 127px;
+  pointer-events: none;
+}
+
+/* she hangs on the LEFT BORDER of the page frame: body in the gutter,
+   raised fist (38.5% across, 18% down the image) parked on the border line.
+   NB: html has zoom:0.75, which double-scales vh/vw -> values below are x4/3
+   so the rendered result is 92% of the real viewport height. */
+.left-cutout {
+  position: fixed;
+  top: 5.33vh;
+  left: calc(max(0px, 66.667vw - 550px) + 10px - 55.44vh);
+  z-index: 900; /* in front of the page content, below the screensaver overlay */
+  height: 120.67vh; /* = 92% of the viewport on screen */
+  width: auto;
+  pointer-events: none;
+  transform-origin: 38.5% 18%; /* pivot on her gripping fist */
+  animation: cutout-float 9s ease-in-out infinite alternate;
+}
+
+@keyframes cutout-float {
+  from { transform: rotate(-2deg) translateY(-0.6vh); }
+  to   { transform: rotate(2deg) translateY(0.6vh); }
+}
+
+/* narrow viewports have no left gutter to hang in -> she peeks in from the
+   left edge of the screen, above the page */
+@media (max-width: 1150px) {
+  .left-cutout {
+    top: 22vh;
+    left: -7vw;
+    z-index: 900;
+    height: 82.67vh; /* = 62% of the viewport on screen */
+    transform-origin: 30% 30%;
+  }
+}
+
+/* ------------------------------------------------------------
    404
    ------------------------------------------------------------ */
 
@@ -772,6 +866,10 @@ strong {
   .ticker-track {
     animation: none;
   }
+
+  .left-cutout {
+    animation: none;
+  }
 }
 
 /* ------------------------------------------------------------
@@ -829,6 +927,10 @@ strong {
     gap: 18px;
   }
 
+  .about-button {
+    margin-right: -7px; /* also 8px from the border on mobile */
+  }
+
   .sidebar {
     display: flex;
     flex-direction: column;
@@ -850,11 +952,9 @@ strong {
 }
 
 .icons {
-  display: flex;     /* Aligns your individual icons horizontally next to each other */
-  flex-wrap: wrap;   /* Drops them to a new line if they run out of space */
-  gap: 10px;         /* Adds uniform spacing between each icon */
-  
-  /* Removed: position, top, right properties completely */
+  display: flex;     
+  flex-wrap: wrap;   
+  gap: 10px;         
 }
 
 .icons a .el_content i {
