@@ -813,6 +813,11 @@ strong {
     transform-origin: 30% 30%;
   }
 }
+@media (max-width: 1150px) {
+  .left-cutout {
+     display: none;
+  }
+}
 
 /* ------------------------------------------------------------
    404
