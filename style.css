@@ -286,6 +286,16 @@ strong {
   animation: ticker 36s linear infinite;
 }
 
+/* Marquee animation: scroll entire content loop */
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
 .ticker-track span {
   padding: 7px 0;
   font-family: var(--font-body);
@@ -777,14 +787,14 @@ strong {
    so the rendered result is 92% of the real viewport height. */
 .left-cutout {
   position: fixed;
-  top: 5.33vh;
+  top: 0vh;
   left: calc(max(0px, 66.667vw - 550px) + 10px - 55.44vh);
   z-index: 900; /* in front of the page content, below the screensaver overlay */
-  height: 120.67vh; /* = 92% of the viewport on screen */
+  height: 130.67vh; /* = 92% of the viewport on screen */
   width: auto;
   pointer-events: none;
   transform-origin: 38.5% 18%; /* pivot on her gripping fist */
-  animation: cutout-float 9s ease-in-out infinite alternate;
+  animation: cutout-float 5s ease-in-out infinite alternate;
 }
 
 @keyframes cutout-float {
@@ -845,30 +855,9 @@ strong {
    motion
    ------------------------------------------------------------ */
 
-@keyframes ticker {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .ticker {
-    overflow-x: auto;
-  }
-
-  .ticker-track {
-    animation: none;
-  }
-
-  .left-cutout {
-    animation: none;
   }
 }
 
